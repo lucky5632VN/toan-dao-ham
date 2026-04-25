@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám phá Đạo Hàm & Hàm Số Bậc 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Toán Học Trực Quan</h1>
+                <p>Khám phá hàm số bậc 2 và đạo hàm</p>
+            </div>
+            
+            <div class="control-group box">
+                <h3>
+                    Hàm số: 
+                    <select id="func-degree" class="degree-select">
+                        <option value="2">Bậc 2</option>
+                        <option value="3">Bậc 3</option>
+                    </select>
+                </h3>
+                <div class="formula math-display" id="display-func">f(x) = 1.00x² - 2.00x - 3.00</div>
+                
+                <div class="input-group-grid">
+                    <div class="input-single">
+                        <label for="a-val-input">Hệ số a</label>
+                        <input type="text" id="a-val-input" value="1">
+                    </div>
+                    <div class="input-single">
+                        <label for="b-val-input">Hệ số b</label>
+                        <input type="text" id="b-val-input" value="-2">
+                    </div>
+                    <div class="input-single">
+                        <label for="c-val-input">Hệ số c</label>
+                        <input type="text" id="c-val-input" value="-3">
+                    </div>
+                    <div class="input-single" id="d-group" style="display: none;">
+                        <label for="d-val-input">Hệ số d</label>
+                        <input type="text" id="d-val-input" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group box accent-box">
+                <h3>Tiếp tuyến tại điểm x₀</h3>
+                <div class="input-single mb-2">
+                    <label for="x0-val-input">Tọa độ x₀</label>
+                    <input type="text" id="x0-val-input" value="2">
+                </div>
+                <div class="info-panel">
+                    <div class="info-row align-center">
+                        <label for="y0-input">Tung độ y₀:</label>
+                        <input type="text" id="y0-input" class="val-input highlight-val">
+                    </div>
+                    <div id="roots-container" class="roots-list"></div>
+                    <div class="info-row align-center">
+                        <label for="k-input">Đạo hàm (k):</label>
+                        <input type="text" id="k-input" class="val-input highlight-val">
+                    </div>
+                    <div class="info-row formula">
+                        <span id="tangent-eq">y = 2(x - 2) - 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group box">
+                <h3>Giới hạn hệ trục Oxy</h3>
+                <div class="flex-row mb-2">
+                    <div class="input-single">
+                        <label for="x-min">X Min</label>
+                        <input type="number" id="x-min" value="-10" step="1">
+                    </div>
+                    <div class="input-single">
+                        <label for="x-max">X Max</label>
+                        <input type="number" id="x-max" value="10" step="1">
+                    </div>
+                </div>
+                <div class="flex-row">
+                    <div class="input-single">
+                        <label for="y-min">Y Min</label>
+                        <input type="number" id="y-min" value="-10" step="1">
+                    </div>
+                    <div class="input-single">
+                        <label for="y-max">Y Max</label>
+                        <input type="number" id="y-max" value="10" step="1">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item"><span class="color-box" style="background:var(--col-func);"></span> Hàm số f(x)</div>
+                <div class="legend-item"><span class="color-box line-dashed" style="border-top-color:var(--col-deriv);"></span> Đạo hàm f'(x)</div>
+                <div class="legend-item"><span class="color-box" style="background:var(--col-tan);"></span> Tiếp tuyến</div>
+            </div>
+        </aside>
+
+        <!-- Canvas Area -->
+        <main class="canvas-container">
+            <canvas id="graph-canvas"></canvas>
+            
+            <!-- Floating Board -->
+            <div class="floating-board" id="floating-board">
+                <div class="board-title">Độ dốc tại x₀</div>
+                <div class="board-value">f'(<span id="float-x0">2.00</span>) = <span id="float-deriv">2.00</span></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
